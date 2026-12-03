@@ -113,7 +113,7 @@ WO=["","saturate(.75) brightness(.92) contrast(.97)","saturate(.62) brightness(.
 const j=(...a)=>a.filter(Boolean).join(" ")||"none";
 
 const S0=Array.isArray(D.S)?D.S:[],first=S0.find(s=>s&&typeof s==="object"&&!Array.isArray(s));
-const ST0={at:D.at,when:D.when,wx:D.wx,bg:D.bg||"",fx:D.fx||"",tc:D.tc!==undefined?[].concat(D.tc).map(tcOf).filter(Boolean):PP.map(p=>tcOf(p.n)).filter(Boolean).slice(0,2)};
+const ST0={ch:D.ch,at:D.at,when:D.when,wx:D.wx,bg:D.bg||"",fx:D.fx||"",tc:D.tc!==undefined?[].concat(D.tc).map(tcOf).filter(Boolean):PP.map(p=>tcOf(p.n)).filter(Boolean).slice(0,2)};
 let C={},bid="",bl=0,SPK="",FX={rn:0,lt:0,em:0,w:0,I:0},fxOn=0;
 function look(){const w=wxOf(C.wx),I=IN.includes(bid),N=NO.includes(bid),F=C.fx==="火事",t=N?["","","normal",""]:F?["brightness(.82) saturate(1.15) sepia(.3)","linear-gradient(rgba(120,30,0,.16),rgba(60,10,0,.4))","multiply","sepia(.35) saturate(1.3) brightness(.95)"]:tiOf(C.when)===3&&I?NI:BF[tiOf(C.when)];return {w,I,N,t,F,bf:j(t[0],N||F?"":(I?WI:WO)[w]),pf:j(N?"":t[3],!N&&!F&&!I&&w&&"saturate(.8) brightness(.94)")}}
 function paint(){
@@ -121,7 +121,7 @@ const id=bgOf(C);
 if(id!==bid){bid=id;const url=id?SB+"bg/"+id+".webp":"",cu=$("gb"+bl),nx=$("gb"+(1-bl));if(!id)cu.classList.remove("on");else if(!(cu.classList.contains("on")&&cu.src===url)){const sw=()=>{nx.classList.add("on");cu.classList.remove("on");bl=1-bl};nx.alt=`${C.at||""}の場面`;nx.onerror=null;if(nx.src===url&&nx.complete&&nx.naturalWidth)sw();else{nx.onload=sw;nx.src=url}}}
 const L=look(),DK=C.bg==="暗転";[$("gb0"),$("gb1")].forEach(e=>e.style.filter=L.bf);TN.style.background=DK?"none":L.t[1]||"none";TN.style.mixBlendMode=L.t[2];FI.hidden=DK||!L.F;TC.style.opacity=DK?0:"";
 FR.style.background=DK?"#050404":id?"#1e1b18":["#4a5a6e","#6b7f93","#5a3f3a","#141826"][tiOf(C.when)];
-$("gch").textContent=D.ch||"";$("gwh").textContent=C.when||"";$("gat").textContent=C.at||"";
+$("gch").textContent=C.ch||D.ch||"";$("gwh").textContent=C.when||"";$("gat").textContent=C.at||"";
 tcPaint();
 FX=DK?{rn:0,lt:0,em:0,w:0,I:0}:{rn:!L.I&&L.w>1&&bid!=="moerushima"?1:0,lt:L.w>2&&!L.N?1:0,em:L.F||L.N?1:0,w:L.w,I:L.I};
 if((FX.rn||FX.lt||FX.em)&&!fxOn){fxOn=1;fxSize();if(RM)fxDraw(1800);else requestAnimationFrame(fxLoop)}
@@ -160,16 +160,16 @@ if(pi+1<pq.length){pi++;show(pq[pi]);return}
 while(++si<S0.length){const s=S0[si];
 if(typeof s==="string"){LOG.push(["",s]);cs={n:"",t:s};pq=pages(s).map(t=>({n:"",t}));pi=0;show(pq[0]);return}
 if(Array.isArray(s)){LOG.push([s[0],s[1]]);cs={n:s[0],t:s[1]};pq=pages(s[1]).map(t=>({n:s[0],t}));pi=0;show(pq[0]);return}
-if(s&&typeof s==="object")scene(s)}
+if(s&&typeof s==="object"){if(s.door){const o=Object.assign({},s);delete o.door;scene(o);NX.hidden=true;TX.textContent="";NM.hidden=true;door(s.door,()=>adv());return}scene(s)}}
 end()}
-function skip(){clearInterval(tm);clearTimeout(at_);let lt=null;while(++si<S0.length){const s=S0[si];if(typeof s==="string"){LOG.push(["",s]);lt=["",s]}else if(Array.isArray(s)){LOG.push([s[0],s[1]]);lt=[s[0],s[1]]}else if(s&&typeof s==="object")scene(s)}if(lt){const pg=pages(lt[1]);NM.hidden=!lt[0];NM.textContent=lt[0];NM.style.background=lt[0]==="霞望"?"#36506e":"#8a2f25";TX.textContent=pg[pg.length-1];full=TX.textContent;cs={n:lt[0],t:lt[1]}}typing=false;end()}
+function skip(){clearInterval(tm);clearTimeout(at_);let lt=null;while(++si<S0.length){const s=S0[si];if(typeof s==="string"){LOG.push(["",s]);lt=["",s]}else if(Array.isArray(s)){LOG.push([s[0],s[1]]);lt=[s[0],s[1]]}else if(s&&typeof s==="object"){const o=Object.assign({},s);delete o.door;scene(o)}}if(lt){const pg=pages(lt[1]);NM.hidden=!lt[0];NM.textContent=lt[0];NM.style.background=lt[0]==="霞望"?"#36506e":"#8a2f25";TX.textContent=pg[pg.length-1];full=TX.textContent;cs={n:lt[0],t:lt[1]}}typing=false;end()}
 const esc=t=>String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"),chT=c=>typeof c==="string"?c:c.t,chS=c=>typeof c==="string"?c:c.id?`${c.t}〔${c.id}〕`:c.t;
 const dv=s=>{const m=String(s||"").replace(/[−－]/g,"-").replace(/＋/g,"+").match(/[-+]?\d+/);return m?+m[0]:0},cp=v=>Math.max(0,Math.min(100,v));
 function endHTML(o){const nc=(D.note&&D.note.clue||[]).filter(c=>c[1]),pd=PP.filter(p=>p.diff),rd=dv(D.rdiff);
 let sm="";nc.forEach(c=>sm+=`<span class="k">手帳</span><span>${c[0]}</span>`);pd.forEach(p=>sm+=`<span class="k">${p.n}</span><span>好感度 ${p.like}％（${p.diff}）</span>`);if(rd)sm+=`<span class="k">疑い</span><span>${D.rumor}／5（${D.rdiff}）</span>`;if(D.cond)sm+=`<span class="k">霞望</span><span>${D.cond}</span>`;
 return `<div class="ce">${sm?`<div class="cs">${sm}</div>`:""}${(D.cho||[]).length?`<div class="cb">${D.cho.map(c=>`<button type="button" data-s="${esc(chS(c))}">${esc(chT(c))}</button>`).join("")}</div>`:""}<div class="cf"><button type="button" data-r="1">最初から読み直す</button><button type="button" data-ov="menu">メニュー</button></div></div>`}
 function end(){ended=true;typing=false;clearTimeout(at_);NX.hidden=true;
-if(C.at!==D.at||C.when!==D.when||C.wx!==D.wx)scene({at:D.at,when:D.when,wx:D.wx});SPK="";tcPaint();
+if(C.at!==D.at||C.when!==D.when||C.wx!==D.wx||C.ch!==D.ch)scene({ch:D.ch,at:D.at,when:D.when,wx:D.wx});SPK="";tcPaint();
 const fin=()=>{OV="end";ovPaint()};if(D.end)door(D.end,fin,1);else fin()}
 function repage(){if(ended||!cs||!pq.length)return;clearInterval(tm);clearTimeout(at_);let off=0;for(let k=0;k<pi;k++)off+=pq[k].t.length;const np=pages(cs.t);let acc=0,ni=np.length-1;for(let k=0;k<np.length;k++){if(acc+np[k].length>off){ni=k;break}acc+=np[k].length}pq=np.map(t=>({n:cs.n,t}));pi=ni;full=pq[pi].t;TX.textContent=full;typing=false;NX.hidden=false;if(AU)at_=setTimeout(adv,1100+full.length*35)}
 function ovPaint(){const ov=$("gov");if(!OV){ov.hidden=true;ov.innerHTML="";ov.className="ov";FR.classList.remove("cz");return}ov.hidden=false;ov.className=OV==="end"?"ov ve":"ov";FR.classList.toggle("cz",OV==="end");if(OV==="end"){ov.innerHTML=endHTML(true);return}
@@ -182,7 +182,7 @@ function door(dd,next,keep){dzStop();DZ.className="dkn"+(keep?" kp":"");DZ.style
 dzLoad(ok=>{if(gone)return;if(ok){DH=window.MZDoor(DZ,dd,{sound:DSN,onTap:go})}else{DZ.innerHTML=`<div class="dz" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0b0a0a;color:#f2ece1;font-family:serif;cursor:pointer"><div style="writing-mode:vertical-rl;font-size:1.6em;letter-spacing:.3em">${esc(dd.no||"")}　${esc(dd.ti||"")}</div></div>`;DZ.firstChild.addEventListener("click",go)}})}
 function start(){clearInterval(tm);clearTimeout(at_);OV="";ovPaint();dzStop();cs=null;ended=false;si=-1;pq=[];pi=0;LOG.length=0;SPK="";C=Object.assign({},ST0);if(first){C.tc=[];C.bg="";C.fx=""}
 const s0=S0[0];if(s0&&typeof s0==="object"&&!Array.isArray(s0)){C=Object.assign(C,s0);if(s0.tc!==undefined)C.tc=[].concat(s0.tc).map(tcOf).filter(Boolean);si=0}
-bid="__";paint();if(D.door)door(D.door,()=>adv());else adv()}
+bid="__";paint();const dd=D.door||(s0&&typeof s0==="object"&&s0.door);if(dd)door(dd,()=>adv());else adv()}
 const AN=[["謹啓",""],["御津家先代当主　御津正忠儀　去る七月十七日に永眠いたしました",""],["葬儀は近親者のみにて相済ませましたが　来る九月三日　四十九日にあたり",""],["御津島の本邸にて本葬を相営みます",""],["当家当主の葬儀には　御津の血を引く方々に残らず御参列いただくのが",""],["島の古くからの習わしでございます",""],["つきましては　正忠の双子の兄　正晴が天塚家に婿入りいたしました御縁により",""],["天塚様にもぜひ御参列賜りたく　謹んで御案内申し上げます",""],["なお　時化による欠航に備え　九月一日までに御来島くださいますよう",""],["お願い申し上げます",""],["敬具","text-align:end;margin-left:10px"],["昭和三十二年八月","text-indent:2em"],["長崎県南松浦郡御津島町　喪主　御津朔臣","text-align:end;margin-left:10px"],["天塚様","font-size:14px"]];
 const M={name:"御津島",base:"本邸",ct:[170,156,92,28,-37],c:[[300,22],[312,34],[306,52],[296,66],[300,80],[290,94],[296,108],[284,122],[290,136],[276,146],[262,148],[254,156],[262,166],[278,172],[282,186],[266,194],[248,196],[232,206],[222,224],[210,246],[198,258],[190,248],[192,228],[178,218],[160,226],[142,222],[128,236],[112,232],[100,246],[84,244],[72,256],[58,250],[48,258],[36,248],[42,236],[30,226],[40,214],[52,208],[58,194],[74,190],[82,176],[96,182],[104,168],[118,166],[114,152],[126,146],[140,140],[150,126],[164,124],[170,108],[186,102],[196,88],[212,84],[220,70],[236,72],[246,60],[260,56],[268,42],[284,38],[290,26]],
 i:[[16,236,4],[22,262,5],[56,272,4],[14,204,3],[324,54,4],[322,14,3],[96,262,3],[34,280,3]],
