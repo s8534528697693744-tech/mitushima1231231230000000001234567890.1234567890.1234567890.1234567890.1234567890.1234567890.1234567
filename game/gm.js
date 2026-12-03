@@ -31,8 +31,17 @@ const CSS=`.gm{font-size:14px;line-height:1.7}
 .gm .mc button.on{background:#8a2f25;color:#fff;border-color:#8a2f25}
 .gm .fr.w4:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 26px 6px rgba(226,75,74,.38);animation:gmbr 3.4s ease-in-out infinite}
 .gm .fr.w5:after{box-shadow:inset 0 0 34px 10px rgba(226,75,74,.5);animation-duration:2.2s}
-.gm .co .sm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13px;line-height:1.6;margin-bottom:10px}.gm .co .k{color:var(--text-secondary);white-space:nowrap}
-.gm .co button{display:block;width:100%;text-align:left;margin-bottom:6px;padding:10px 12px;font-size:14px;line-height:1.5}.gm .co .rp{width:auto;text-align:center;font-size:12px;padding:5px 12px;margin:2px auto 0;color:var(--text-secondary)}
+.gm .ch2 .sm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:13px;line-height:1.6;margin-bottom:10px}.gm .ch2 .k{color:var(--text-secondary);white-space:nowrap}
+.gm .ch2 button{display:block;width:100%;text-align:left;margin-bottom:6px;padding:10px 12px;font-size:14px;line-height:1.5}.gm .ch2 .rp{width:auto;text-align:center;font-size:12px;padding:5px 12px;margin:2px auto 0;color:var(--text-secondary)}
+.gm .stg{position:relative}.gm .rot{position:relative}
+.gm.yk .rot{position:absolute;top:0;left:0;transform-origin:0 0}
+.gm.yk .fr{max-width:none!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;margin:0!important;border-radius:0}
+.gm.yk .co,.gm.yk .mb,.gm.yk #gpn{display:none!important}
+.gm .hrr{display:flex;gap:6px;align-items:flex-start}
+.gm .hm{display:none;pointer-events:auto;align-items:center;justify-content:center;width:32px;height:26px;padding:0;border-radius:8px;background:rgba(16,12,10,.6);color:#f3ece0;border:0.5px solid rgba(255,255,255,.25);font-size:16px}.gm.yk .hm{display:flex}
+.gm .ov{inset:0;display:flex;justify-content:center;align-items:flex-start;padding:10px;background:rgba(10,8,7,.62);cursor:default;overflow:auto}
+.gm .ov .box{background:var(--surface-2);color:var(--text-primary);border-radius:12px;padding:12px 14px;width:100%;max-width:680px;font-size:14px;line-height:1.7;font-family:var(--font-sans,sans-serif)}
+.gm .ov .tb button{font-size:12px;padding:5px 9px}.gm .ov .sb2{font-size:12px;padding:4px 10px;white-space:nowrap}
 .gm .mb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:720px;margin:0 auto 10px}
 .gm .mb button,.gm .mb a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 0;font-size:12px;white-space:nowrap;color:var(--text-primary);text-decoration:none}
 .gm .mb a{border:0.5px solid var(--border-strong);border-radius:var(--radius)}
@@ -70,7 +79,7 @@ const CSS=`.gm{font-size:14px;line-height:1.7}
 const se=document.createElement("style");se.textContent=CSS;document.head.appendChild(se);
 R.classList.add("gm");
 const MB=[["log","ti-history","ログ"],["map","ti-map","地図"],["inv","ti-briefcase","持ち物"],["note","ti-notebook","手帳"],["stat","ti-heart","状態"],["chart","ti-git-branch","チャート"]];
-R.innerHTML=`<div class="fr" id="gfr"><img class="bg" id="gb0" alt=""><img class="bg" id="gb1" alt=""><div class="tn" id="gtn"></div><div class="fi" id="gfi" hidden></div><div class="tc" id="gtc"></div><canvas class="fx" id="gfx" aria-hidden="true"></canvas><div class="hud"><div class="hl"><span><b id="gch"></b><i id="gwh" style="font-style:normal"></i></span><span id="gat"></span></div><div class="hr" id="gsu" hidden></div></div><div class="mw" id="gmw"><div class="nm" id="gnm" hidden></div><div class="mc"><button type="button" id="gau">オート</button><button type="button" id="gsk">スキップ</button></div><div class="tx" id="gtx" aria-live="polite"></div><i class="nx" id="gnx" hidden></i></div></div><div class="co card" id="gco" hidden></div><div class="mb">${MB.map(([k,i,l])=>`<button type="button" data-v="${k}"><i class="ti ${i}" aria-hidden="true"></i>${l}</button>`).join("")}<a id="gez" href="https://claude.ai/artifact/TJSj4LELMgmom9ySFuxiFu"><i class="ti ti-photo" aria-hidden="true"></i>絵地図</a><button type="button" data-s="セーブ"><i class="ti ti-device-floppy" aria-hidden="true"></i>セーブ ↗</button></div><div id="gpn"></div>`;
+R.innerHTML=`<div class="stg" id="gst"><div class="rot" id="grt"><div class="fr" id="gfr"><img class="bg" id="gb0" alt=""><img class="bg" id="gb1" alt=""><div class="tn" id="gtn"></div><div class="fi" id="gfi" hidden></div><div class="tc" id="gtc"></div><canvas class="fx" id="gfx" aria-hidden="true"></canvas><div class="hud"><div class="hl"><span><b id="gch"></b><i id="gwh" style="font-style:normal"></i></span><span id="gat"></span></div><div class="hrr"><div class="hr" id="gsu" hidden></div><button type="button" class="hm" id="ghm" aria-label="メニュー"><i class="ti ti-menu-2" aria-hidden="true"></i></button></div></div><div class="mw" id="gmw"><div class="nm" id="gnm" hidden></div><div class="mc"><button type="button" id="gau">オート</button><button type="button" id="gsk">スキップ</button></div><div class="tx" id="gtx" aria-live="polite"></div><i class="nx" id="gnx" hidden></i></div><div class="ov" id="gov" hidden></div></div></div></div><div class="co card" id="gco" hidden></div><div class="mb">${MB.map(([k,i,l])=>`<button type="button" data-v="${k}"><i class="ti ${i}" aria-hidden="true"></i>${l}</button>`).join("")}<button type="button" data-s="セーブ"><i class="ti ti-device-floppy" aria-hidden="true"></i>セーブ ↗</button><button type="button" data-yk="on"><i class="ti ti-device-mobile-rotated" aria-hidden="true"></i>横画面</button></div><div id="gpn"></div>`;
 const FR=$("gfr"),TX=$("gtx"),NM=$("gnm"),NX=$("gnx"),CO=$("gco"),TC=$("gtc"),TN=$("gtn"),FI=$("gfi"),CV=$("gfx"),CX=CV.getContext("2d");
 const PP=D.ppl||[],send=t=>{if(typeof sendPrompt==="function")sendPrompt(t)};
 
@@ -111,10 +120,16 @@ let tcK="";
 function tcPaint(){const L=look(),n=C.tc.slice(-2),key=n.join("|");
 if(key!==tcK){tcK=key;TC.innerHTML=n.map(k=>`<img alt="${k}" data-n="${k}" src="${SB}tachie/${TCF[k]}.webp">`).join("");TC.querySelectorAll("img").forEach(e=>e.onerror=()=>e.remove())}
 TC.querySelectorAll("img").forEach(e=>{const k=e.dataset.n;e.style.left=(n.length>1?[30,70][n.indexOf(k)]:50)+"%";e.style.filter=j(L.pf,SPK&&SPK!==k&&"brightness(.68)")})}
-const fit=()=>{const sh=Math.min(screen.width||9999,screen.height||9999),mw=Math.round(Math.max(360,Math.min(720,(sh-120)*1.5)));[FR,CO,$("gpn"),R.querySelector(".mb")].forEach(e=>e&&(e.style.maxWidth=mw+"px"));FR.style.fontSize=Math.max(13,Math.min(19,FR.clientWidth/26)).toFixed(1)+"px"};
+let YK=0,RO=90,OV="",cs=null,lastBox="";try{const v=JSON.parse(localStorage.getItem("mzyk")||"{}");YK=v.y?1:0;RO=v.r===-90?-90:90}catch(x){}
+const saveYK=()=>{try{localStorage.setItem("mzyk",JSON.stringify({y:YK,r:RO}))}catch(x){}};
+const fit=()=>{const sh=Math.min(screen.width||9999,screen.height||9999),land=(screen.orientation&&/landscape/.test(screen.orientation.type||""))||Math.abs(+window.orientation||0)===90,wide=!YK&&land&&R.clientWidth>520,mw=wide?R.clientWidth:Math.round(Math.max(360,Math.min(720,(sh-120)*1.5)));[FR,CO,$("gpn"),R.querySelector(".mb")].forEach(e=>e&&(e.style.maxWidth=mw+"px"));if(wide){FR.style.aspectRatio="auto";FR.style.height=Math.max(220,sh-96)+"px"}else{FR.style.aspectRatio="";FR.style.height=""}FR.style.fontSize=Math.max(13,Math.min(19,FR.clientWidth/26)).toFixed(1)+"px"};
+function layout(){R.classList.toggle("yk",!!YK);const st=$("gst"),rt=$("grt");
+if(YK){const W=st.clientWidth||R.clientWidth,L=Math.max(screen.width||0,screen.height||0)||760,H=Math.round(Math.max(W*1.45,Math.min(L-180,W*2.3)));st.style.height=H+"px";rt.style.width=H+"px";rt.style.height=W+"px";rt.style.left=(RO>0?W:0)+"px";rt.style.top=(RO>0?0:H)+"px";rt.style.transform=`rotate(${RO}deg)`}
+else{st.style.height="";rt.style.cssText=""}
+fit();const b=TX.clientWidth+"x"+TX.clientHeight;if(typeof fxSize==="function"){fxSize();if(RM&&fxOn)fxDraw(1800)}if(b!==lastBox){const ch=lastBox!=="";lastBox=b;if(ch)repage()}}
 let W2=0,H2=0;
 const fxSize=()=>{const k=devicePixelRatio||1;W2=CV.clientWidth;H2=CV.clientHeight;CV.width=W2*k;CV.height=H2*k;CX.setTransform(k,0,0,k,0,0)};
-addEventListener("resize",()=>{fit();fxSize();if(RM&&fxOn)fxDraw(1800)});
+addEventListener("resize",()=>layout());
 const q=(s=>()=>(s=s*16807%2147483647)/2147483647)(7),RD=Array.from({length:170},()=>[q(),q(),q()]),EB=Array.from({length:46},()=>[q(),q(),q(),q()]);
 function fxDraw(n){CX.clearRect(0,0,W2,H2);const w=FX.w;
 if(FX.rn){const sl=w>2?-.42:-.15,ln=w>2?16:11,sp=w>2?.95:.45;CX.strokeStyle=`rgba(220,228,240,${w>2?.5:.42})`;CX.lineWidth=1;CX.beginPath();RD.slice(0,w>2?170:90).forEach(r=>{const yy=(r[1]*(H2+24)+n*sp*(.8+r[2]*.5))%(H2+24)-12,a=r[0]*(W2+60)-20+(yy+12)*sl;CX.moveTo(a,yy);CX.lineTo(a+sl*ln,yy+ln)});CX.stroke()}
@@ -133,18 +148,23 @@ function show(p){NM.hidden=!p.n;NM.textContent=p.n;NM.style.background=p.n==="�
 function adv(){if(ended)return;if(typing){clearInterval(tm);TX.textContent=full;done();return}
 if(pi+1<pq.length){pi++;show(pq[pi]);return}
 while(++si<S0.length){const s=S0[si];
-if(typeof s==="string"){LOG.push(["",s]);pq=pages(s).map(t=>({n:"",t}));pi=0;show(pq[0]);return}
-if(Array.isArray(s)){LOG.push([s[0],s[1]]);pq=pages(s[1]).map(t=>({n:s[0],t}));pi=0;show(pq[0]);return}
+if(typeof s==="string"){LOG.push(["",s]);cs={n:"",t:s};pq=pages(s).map(t=>({n:"",t}));pi=0;show(pq[0]);return}
+if(Array.isArray(s)){LOG.push([s[0],s[1]]);cs={n:s[0],t:s[1]};pq=pages(s[1]).map(t=>({n:s[0],t}));pi=0;show(pq[0]);return}
 if(s&&typeof s==="object")scene(s)}
 end()}
-function skip(){clearInterval(tm);clearTimeout(at_);while(++si<S0.length){const s=S0[si];if(typeof s==="string")LOG.push(["",s]);else if(Array.isArray(s))LOG.push([s[0],s[1]]);else if(s&&typeof s==="object")scene(s)}end()}
+function skip(){clearInterval(tm);clearTimeout(at_);let lt=null;while(++si<S0.length){const s=S0[si];if(typeof s==="string"){LOG.push(["",s]);lt=["",s]}else if(Array.isArray(s)){LOG.push([s[0],s[1]]);lt=[s[0],s[1]]}else if(s&&typeof s==="object")scene(s)}if(lt){const pg=pages(lt[1]);NM.hidden=!lt[0];NM.textContent=lt[0];NM.style.background=lt[0]==="霞望"?"#36506e":"#8a2f25";TX.textContent=pg[pg.length-1];full=TX.textContent;cs={n:lt[0],t:lt[1]}}typing=false;end()}
 const dv=s=>{const m=String(s||"").replace(/[−－]/g,"-").replace(/＋/g,"+").match(/[-+]?\d+/);return m?+m[0]:0},cp=v=>Math.max(0,Math.min(100,v));
+function endHTML(o){const nc=(D.note&&D.note.clue||[]).filter(c=>c[1]),pd=PP.filter(p=>p.diff),rd=dv(D.rdiff);
+let sm="";nc.forEach(c=>sm+=`<span class="k">手帳</span><span>${c[0]}</span>`);pd.forEach(p=>sm+=`<span class="k">${p.n}</span><span>好感度 ${p.like}％（${p.diff}）</span>`);if(rd)sm+=`<span class="k">疑い</span><span>${D.rumor}／5（${D.rdiff}）</span>`;if(D.cond)sm+=`<span class="k">霞望</span><span>${D.cond}</span>`;
+return `<div class="ch2">${sm?`<div class="sm">${sm}</div>`:""}${o?"":`<div class="sec">霞望の選択肢</div>`}${(D.cho||[]).length?D.cho.map(c=>`<button type="button" data-s="${c}">${c} ↗</button>`).join(""):`<div class="s" style="margin-bottom:6px">――どうする？</div>`}<button type="button" class="rp" data-r="1">最初から読み直す</button></div>`}
 function end(){ended=true;typing=false;clearTimeout(at_);NX.hidden=true;
 if(C.at!==D.at||C.when!==D.when||C.wx!==D.wx)scene({at:D.at,when:D.when,wx:D.wx});SPK="";tcPaint();
-const nc=(D.note&&D.note.clue||[]).filter(c=>c[1]),pd=PP.filter(p=>p.diff),rd=dv(D.rdiff);
-let sm="";nc.forEach(c=>sm+=`<span class="k">手帳</span><span>${c[0]}</span>`);pd.forEach(p=>sm+=`<span class="k">${p.n}</span><span>好感度 ${p.like}％（${p.diff}）</span>`);if(rd)sm+=`<span class="k">疑い</span><span>${D.rumor}／5（${D.rdiff}）</span>`;if(D.cond)sm+=`<span class="k">霞望</span><span>${D.cond}</span>`;
-CO.innerHTML=(sm?`<div class="sm">${sm}</div>`:"")+`<div class="sec">霞望の選択肢</div>`+((D.cho||[]).length?D.cho.map(c=>`<button type="button" data-s="${c}">${c} ↗</button>`).join(""):`<div class="s" style="margin-bottom:6px">――どうする？</div>`)+`<button type="button" class="rp" data-r="1">最初から読み直す</button>`;CO.hidden=false;if(V==="log")pnl()}
-function start(){clearInterval(tm);clearTimeout(at_);CO.hidden=true;ended=false;si=-1;pq=[];pi=0;LOG.length=0;SPK="";C=Object.assign({},ST0);if(first){C.tc=[];C.bg="";C.fx=""}
+CO.innerHTML=endHTML(false);CO.hidden=false;if(YK){OV="end";ovPaint()}if(V==="log")pnl()}
+function repage(){if(ended||!cs||!pq.length)return;clearInterval(tm);clearTimeout(at_);let off=0;for(let k=0;k<pi;k++)off+=pq[k].t.length;const np=pages(cs.t);let acc=0,ni=np.length-1;for(let k=0;k<np.length;k++){if(acc+np[k].length>off){ni=k;break}acc+=np[k].length}pq=np.map(t=>({n:cs.n,t}));pi=ni;full=pq[pi].t;TX.textContent=full;typing=false;NX.hidden=false;if(AU)at_=setTimeout(adv,1100+full.length*35)}
+function ovPaint(){const ov=$("gov");if(!YK||!OV){ov.hidden=true;ov.innerHTML="";return}ov.hidden=false;
+const hd=OV==="end"?`<button type="button" class="sb2" data-ov="menu"><i class="ti ti-menu-2" aria-hidden="true"></i> メニュー</button>`:`${ended?`<button type="button" class="sb2" data-ov="end">選択肢に戻る</button>`:""}<button type="button" class="sb2" data-yk="flip"><i class="ti ti-rotate-2" aria-hidden="true"></i> 向きを反対に</button><button type="button" class="sb2" data-yk="off">縦に戻す</button><button type="button" class="sb2" data-ov="close" aria-label="閉じる"><i class="ti ti-x" aria-hidden="true"></i></button>`;
+ov.innerHTML=`<div class="box"><div class="row" style="margin-bottom:8px;align-items:center"><span class="sec" style="margin:0">${OV==="end"?"霞望の選択肢":"メニュー"}</span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${hd}</span></div>${OV==="end"?endHTML(true):`<div class="tb">${MB.map(([k,i,l])=>`<button type="button" data-v="${k}" class="${V===k?"on":""}"><i class="ti ${i}" aria-hidden="true"></i> ${l}</button>`).join("")}<button type="button" data-s="セーブ"><i class="ti ti-device-floppy" aria-hidden="true"></i> セーブ ↗</button></div>${panelHTML()}`}</div>`}
+function start(){clearInterval(tm);clearTimeout(at_);CO.hidden=true;OV="";ovPaint();cs=null;ended=false;si=-1;pq=[];pi=0;LOG.length=0;SPK="";C=Object.assign({},ST0);if(first){C.tc=[];C.bg="";C.fx=""}
 const s0=S0[0];if(s0&&typeof s0==="object"&&!Array.isArray(s0)){C=Object.assign(C,s0);if(s0.tc!==undefined)C.tc=[].concat(s0.tc).map(tcOf).filter(Boolean);si=0}
 bid="__";paint();adv()}
 const AN=[["謹啓",""],["御津家先代当主　御津正忠儀　去る七月十七日に永眠いたしました",""],["葬儀は近親者のみにて相済ませましたが　来る九月三日　四十九日にあたり",""],["御津島の本邸にて本葬を相営みます",""],["当家当主の葬儀には　御津の血を引く方々に残らず御参列いただくのが",""],["島の古くからの習わしでございます",""],["つきましては　正忠の双子の兄　正晴が天塚家に婿入りいたしました御縁により",""],["天塚様にもぜひ御参列賜りたく　謹んで御案内申し上げます",""],["なお　時化による欠航に備え　九月一日までに御来島くださいますよう",""],["お願い申し上げます",""],["敬具","text-align:end;margin-left:10px"],["昭和三十二年八月","text-indent:2em"],["長崎県南松浦郡御津島町　喪主　御津朔臣","text-align:end;margin-left:10px"],["天塚様","font-size:14px"]];
@@ -235,13 +255,18 @@ h+=`<div class="sec" style="margin-top:4px">この場にいる人</div>`+tg.map(
 if(ot.length)h+=`<div style="font-size:13px${tg.length?";padding-top:8px;border-top:0.5px solid var(--border)":""}">${ot.map(p=>p.n).join("　")}</div>`;
 if(!PP.length)h+='<div class="s">誰もいない。</div>';return h}
 function logp(){return LOG.length?`<div class="lg">${LOG.map(([n,t])=>`<div>${n?`<b>${n}</b>`:""}${t}</div>`).join("")}</div>`:'<div class="s">まだ何も読んでいない。</div>'}
+function panelHTML(){return V==="map"?map()+`<div style="margin-top:10px"><a href="${EZU}" style="font-size:13px;color:var(--text-accent);text-decoration:none"><i class="ti ti-photo" aria-hidden="true"></i> 絵地図を開く <i class="ti ti-external-link" aria-hidden="true"></i></a></div>`:V==="inv"?inv():V==="note"?note():V==="stat"?stat():V==="log"?logp():V==="chart"?chart():""}
 function pnl(){document.querySelectorAll(".gm .mb [data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===V));
-$("gpn").innerHTML=V?`<div class="card">${V==="map"?map():V==="inv"?inv():V==="note"?note():V==="stat"?stat():V==="log"?logp():chart()}</div>`:""}
-{const EZ={御津家本邸:"honke",北の浜:"kitahama",灯台:"toudai",東御津:"higashi",港:"minato",集落:"shuraku",洋館:"yokan",寺:"tera",御前神社:"gozen",南の集落:"minami",西の断崖:"dangai",山の奥:"yamaoku",屋敷:"yashiki",離れ:"hanare",墓:"haka",社:"yashiro",崖:"gake",船着き場:"funa",入り江:"irie",崖下:"gakeshita"},HB=["西の断崖","山の奥","入り江","崖下"],m=D.map||{},rv=m.reveal||[],hx=t=>[...new TextEncoder().encode(t)].map(b=>b.toString(16).padStart(2,"0")).join("");$("gez").href=`https://claude.ai/artifact/TJSj4LELMgmom9ySFuxiFu#${m.island===2?"okutsu":"mitsu"}-${EZ[m.here]||"none"}-r${HB.reduce((a,n,i)=>rv.includes(n)?a|1<<i:a,0)}-k${m.oku|0}${Object.entries(m.who||{}).filter(([k,v])=>EZ[k]&&v).map(([k,v])=>`-${EZ[k]}x${hx(String(v))}`).join("")}`}
+$("gpn").innerHTML=V&&!YK?`<div class="card">${panelHTML()}</div>`:"";if(YK&&OV==="menu")ovPaint()}
+let EZU="https://claude.ai/artifact/TJSj4LELMgmom9ySFuxiFu";
+{const EZ={御津家本邸:"honke",北の浜:"kitahama",灯台:"toudai",東御津:"higashi",港:"minato",集落:"shuraku",洋館:"yokan",寺:"tera",御前神社:"gozen",南の集落:"minami",西の断崖:"dangai",山の奥:"yamaoku",屋敷:"yashiki",離れ:"hanare",墓:"haka",社:"yashiro",崖:"gake",船着き場:"funa",入り江:"irie",崖下:"gakeshita"},HB=["西の断崖","山の奥","入り江","崖下"],m=D.map||{},rv=m.reveal||[],hx=t=>[...new TextEncoder().encode(t)].map(b=>b.toString(16).padStart(2,"0")).join("");EZU=`https://claude.ai/artifact/TJSj4LELMgmom9ySFuxiFu#${m.island===2?"okutsu":"mitsu"}-${EZ[m.here]||"none"}-r${HB.reduce((a,n,i)=>rv.includes(n)?a|1<<i:a,0)}-k${m.oku|0}${Object.entries(m.who||{}).filter(([k,v])=>EZ[k]&&v).map(([k,v])=>`-${EZ[k]}x${hx(String(v))}`).join("")}`}
 if(typeof D.rumor==="number"){const su=$("gsu");su.hidden=false;su.innerHTML=`疑い ${[1,2,3,4,5].map(k=>`<u style="${k<=D.rumor?`background:${k>3?"#E24B4A":"#D9A441"}`:""}"></u>`).join("")}`;if(D.rumor>=4)FR.classList.add("w4");if(D.rumor>=5)FR.classList.add("w5")}
-R.addEventListener("click",e=>{const t=e.target.closest("[data-s],[data-v],[data-k],[data-back],[data-nt],[data-p],[data-c],[data-e],[data-r],#gau,#gsk");
-if(!t){if(e.target.closest("#gfr")&&!ended)adv();return}
+R.addEventListener("click",e=>{const t=e.target.closest("[data-s],[data-v],[data-k],[data-back],[data-nt],[data-p],[data-c],[data-e],[data-r],[data-yk],[data-ov],#gau,#gsk,#ghm");
+if(!t){if(e.target.closest("#gov"))return;if(e.target.closest("#gfr")&&!ended)adv();return}
 const d=t.dataset;
+if(t.id==="ghm"){OV=OV==="menu"?(ended?"end":""):"menu";ovPaint();return}
+if(d.ov){OV=d.ov==="close"?(ended?"end":""):d.ov;ovPaint();return}
+if(d.yk){const fl=d.yk==="flip";if(d.yk==="on")YK=1;else if(d.yk==="off")YK=0;else RO=-RO;saveYK();layout();OV=YK?(fl?OV:(ended?"end":"")):"";ovPaint();pnl();return}
 if(t.id==="gau"){AU=!AU;t.classList.toggle("on",AU);if(AU&&!typing&&!ended)at_=setTimeout(adv,600);else clearTimeout(at_);return}
 if(t.id==="gsk"){if(!ended)skip();return}
 if(d.r){start();return}
@@ -251,6 +276,6 @@ else if(d.k!==undefined)IT=+d.k;else if(d.back)IT=-1;else if(d.nt)NT=d.nt;else i
 pnl()});
 fonts();
 [...new Set(S0.filter(s=>s&&typeof s==="object"&&!Array.isArray(s)).map(s=>bgOf(Object.assign({},ST0,s))).concat(bgOf(ST0)).filter(Boolean))].forEach(id=>{const im=new Image();im.src=SB+"bg/"+id+".webp"});
-fit();requestAnimationFrame(()=>{fit();fxSize();start()});
+layout();requestAnimationFrame(()=>{layout();start()});
 }
 })();
