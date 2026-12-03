@@ -1,11 +1,12 @@
 (function(){
 "use strict";
-const R=document.getElementById("gm");
-if(!R||R.dataset.on)return;
-const D=window.MZ;
-if(!D){R.textContent="画面のデータが見つかりません。";return}
-R.dataset.on="1";
-const CS=document.currentScript||document.querySelector('script[src*="/game/gm.js"]'),SB=window.MZB||(CS&&CS.src?CS.src.replace(/game\/gm\.js[^/]*$/,""):"");
+const CS0=document.currentScript;
+const getD=()=>{if(window.MZ)return window.MZ;for(const e of document.querySelectorAll("script")){const t=e.textContent||"",i=t.indexOf("MZ=");if(i<0||e.src)continue;try{return JSON.parse(t.slice(i+3).trim().replace(/;\s*$/,""))}catch(x){}}return null};
+let tries=0;
+const boot=()=>{const R=document.getElementById("gm");if(!R)return tries++>200;if(R.dataset.on)return true;const D=getD();if(!D)return tries++>200&&(R.textContent="画面のデータを読み込めませんでした。",true);R.dataset.on="1";main(R,D);return true};
+if(!boot()){const iv=setInterval(()=>{if(boot())clearInterval(iv)},40)}
+function main(R,D){
+const CS=CS0||document.querySelector('script[src*="/game/gm.js"]'),SB=window.MZB||(CS&&CS.src?CS.src.replace(/game\/gm\.js[^/]*$/,""):"https://cdn.jsdelivr.net/gh/s8534528697693744-tech/mitushima1231231230000000001234567890.1234567890.1234567890.1234567890.1234567890.1234567890.1234567@images/");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,$=id=>document.getElementById(id);
 const CSS=`.gm{font-size:14px;line-height:1.7}
 .gm [hidden]{display:none!important}
@@ -253,4 +254,5 @@ pnl()});
 fonts();
 [...new Set(S0.filter(s=>s&&typeof s==="object"&&!Array.isArray(s)).map(s=>bgOf(Object.assign({},ST0,s))).concat(bgOf(ST0)).filter(Boolean))].forEach(id=>{const im=new Image();im.src=SB+"bg/"+id+".webp"});
 requestAnimationFrame(()=>{fxSize();start()});
+}
 })();
