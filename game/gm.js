@@ -173,7 +173,7 @@ const j=(...a)=>a.filter(Boolean).join(" ")||"none";
 
 const S0=Array.isArray(D.S)?D.S:[],first=S0.find(s=>s&&typeof s==="object"&&!Array.isArray(s));
 const FB=window.MZFB||"https://cdn.jsdelivr.net/npm/@fontsource/shippori-mincho-b1@5.3.0/500.css";
-const FT={衡山毛筆:["MZ Kouzan","kouzan"]},FTN={};for(const k in FT)FTN[FT[k][0]]=k;
+const FT={衡山毛筆:["MZ Kouzan","kouzan"],怖い明朝:["MZ Kowai","kowai"]},FTN={};for(const k in FT)FTN[FT[k][0]]=k;
 const CP={},cssP=u=>CP[u]||(CP[u]=new Promise(r=>{const l=document.createElement("link");l.rel="stylesheet";l.href=u;l.onload=l.onerror=()=>r();document.head.appendChild(l)}));
 const ftLoad=n=>FT[n]?cssP(SB+"fonts/"+FT[n][1]+"/font.css"):Promise.resolve(),ftF=n=>FT[n]?`'${FT[n][0]}',var(--gmf)`:"";
 cssP(FB);
