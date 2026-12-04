@@ -173,7 +173,7 @@ const j=(...a)=>a.filter(Boolean).join(" ")||"none";
 
 const S0=Array.isArray(D.S)?D.S:[],first=S0.find(s=>s&&typeof s==="object"&&!Array.isArray(s));
 const FB=window.MZFB||"https://cdn.jsdelivr.net/npm/@fontsource/shippori-mincho-b1@5.3.0/500.css";
-const FT={衡山毛筆:["MZ Kouzan","kouzan"],怖い明朝:["MZ Kowai","kowai"]},FTN={};for(const k in FT)FTN[FT[k][0]]=k;
+const FT={衡山毛筆:["MZ Kouzan","kouzan"],怖い明朝:["MZ Kowai","kowai"],疎石:["MZ Soseki","soseki"],きろ字:["MZ Kiloji","kiloji"],瀬戸:["MZ Seto","seto"]},FTN={};for(const k in FT)FTN[FT[k][0]]=k;
 const CP={},cssP=u=>CP[u]||(CP[u]=new Promise(r=>{const l=document.createElement("link");l.rel="stylesheet";l.href=u;l.onload=l.onerror=()=>r();document.head.appendChild(l)}));
 const ftLoad=n=>FT[n]?cssP(SB+"fonts/"+FT[n][1]+"/font.css"):Promise.resolve(),ftF=n=>FT[n]?`'${FT[n][0]}',var(--gmf)`:"";
 cssP(FB);
@@ -299,7 +299,7 @@ const CH={m:[["jo","序章","依頼","序章"],["c1","第一章","上陸"],["b1"
 br:{jo:[["r9","後を追う",""]],c2:[["g4","ハーレムルート","e30H e42N"]],b2:[["k1","一緒にいる"],["k2","そのまま一緒","",1],["k3","散り散り","",1],["k4","別行動"]],b3:[["g1","個人ルート"],["r1","千葉夜","e1G e2N e3B e32S",1],["r2","朔臣","e4G e5N e31B e33S",1],["r3","椿","e6G e7N e8B e43B e34S",1],["r4","礼人","e9G e10N e11B e35S",1],["r5","紫乃丞","e12G e13N e14B e36S",1],["r6","光","e15G e16N e17B e37S",1],["r7","景臣","e18G e19N e20B e38S",1],["r8","夜一郎","e21G e22N e23B e39S",1],["g2","ルート分岐無し","e24T e25L e26B"],["g3","真相ルート","e40R e41B",1]]},
 o:[["複数落とし","e27G e28G e29G"],["共通","x1B x2B x3B x4B x5B x6B x7B x8B"]]};
 const TY={G:["G","GOOD","#1D9E75"],N:["N","NORMAL","#378ADD"],B:["B","BAD","#E24B4A"],S:["惨","惨劇","#A32D2D"],R:["T","TRUE","#BA7517"],T:["探","探偵","#888780"],L:["NL","NL","#7F77DD"],H:["H","HAREM","#D4537E"]};
-const FN={千葉夜:["Klee One",400,"#042C53","#FAEEDA"],赤薙:["Klee One",600,"#2C2C2A","#FAEEDA"],七坂:["Yusei Magic",400,"#185FA5","#FAEEDA"],朔臣:["Yuji Syuku",400,"#2C2C2A","#F1EFE8"],椿:["Yuji Mai",400,"#2C2C2A","#F1EFE8"],紫乃丞:["Yuji Boku",400,"#2C2C2A","#F1EFE8"],礼人:["Kaisei HarunoUmi",400,"#633806","#FAEEDA"],光:["Yomogi",400,"#0C447C","#FAEEDA"],夜一郎:["Zen Kurenaido",400,"#26215C","#FAEEDA"],景臣:["Kiwi Maru",400,"#444441","#F1EFE8"],"":["Yomogi",400,"#2C2C2A","#FAEEDA"]};
+const FN={千葉夜:["Klee One",400,"#042C53","#FAEEDA"],赤薙:["Klee One",600,"#2C2C2A","#FAEEDA"],七坂:["Yusei Magic",400,"#185FA5","#FAEEDA"],朔臣:["Yuji Syuku",400,"#2C2C2A","#F1EFE8"],椿:["Yuji Mai",400,"#2C2C2A","#F1EFE8"],紫乃丞:["Yuji Boku",400,"#2C2C2A","#F1EFE8"],礼人:["Kaisei HarunoUmi",400,"#633806","#FAEEDA"],光:["Yomogi",400,"#0C447C","#FAEEDA"],夜一郎:["MZ Kiloji",400,"#26215C","#FAEEDA"],景臣:["MZ Soseki",400,"#444441","#F1EFE8"],"":["MZ Seto",400,"#2C2C2A","#FAEEDA"]};
 const PR=["Shippori Mincho",400,"#2C2C2A","#F1EFE8"];
 const stl=p=>{const b=p.k==="annai"?FN.千葉夜:p.k==="tegami"?(FN[p.by]||FN[""]):PR;return p.ft&&FT[p.ft]?[FT[p.ft][0],400,b[2],b[3]]:b};
 const txt=p=>p.k==="annai"?AN.map(c=>c[0]).join(""):p.t;
