@@ -158,7 +158,9 @@ const BT={御津島:{御津家本邸:"honke",本邸:"honke",北の浜:"kitahama"
 他:{船の上:"fune",船:"fune",嵐の海:"arashi",時化の海:"arashi",火事:"kaji",燃える島:"moerushima"}};
 const GL={船の上:"fune",船:"fune",嵐の海:"arashi",時化の海:"arashi",燃える島:"moerushima"};
 const IN="honzashiki honkyakuma dozo shosai shiryoko yokannaka hiroma kyakuma rouka zashikiro daidokoro hanarenaka honsou butai noukotsu amatsuka akanagi".split(" "),NO=["kaji","moerushima"];
-const TCF={七坂凪:"nanasaka"};
+const TCF={天塚霞望:"94cf4c82a6857276",七坂凪:"2d7c5417cd122532",赤薙寿一郎:"a365d538d631891f",天塚千葉夜:"6ccfae00726751f7",御津朔臣:"95f2f661dde332a5",御津椿:"215dd2ea88d7502b",御津景臣:"0277e3419505f5ba",白鷺礼人:"15b706bac766b0bb",花房紫乃丞:"63a3e69f55a1247a",汐見光:"7872fce2c344f2e2",朧夜一郎:"0bbec03fbf11c969"},
+TCM={天塚霞望:"b3bb1269a6248b02",御津朔臣:"4cb561dccbd31003",御津椿:"ac0125da251f432a",御津景臣:"5c0109731a562eea",白鷺礼人:"a406f7ffcfcb3861",花房紫乃丞:"9da0b20b1e9717c6",汐見光:"a5af7ce71d436abf",朧夜一郎:"ac9fe33f9845a8fb"},
+TCV={花房紫乃丞:{女形:"43bebb275d7cb46b"},天塚千葉夜:{仕事:"6ccfae00726751f7",私服:"a51a0bfa7dc79264",私服2:"9265468ef8a0a434"}};
 const tcOf=n=>{if(!n)return "";if(TCF[n])return n;for(const k in TCF)if(k.includes(n)||n.includes(k))return k;return ""};
 const fd=(t,o)=>{let b="",k=0,e=-1;for(const n in o){const p=t.lastIndexOf(n);if(p<0)continue;const q=p+n.length;if(n.length>k||n.length===k&&q>e){k=n.length;e=q;b=o[n]}}return b};
 const isl=at=>/^御津島/.test(at)?"御津島":/^御墓島/.test(at)?"御墓島":/^東京/.test(at)?"東京":D.map&&D.map.island===2?"御墓島":D.map&&D.map.island===1?"御津島":"";
@@ -177,7 +179,7 @@ const FT={衡山毛筆:["MZ Kouzan","kouzan"],怖い明朝:["MZ Kowai","kowai"],
 const CP={},cssP=u=>CP[u]||(CP[u]=new Promise(r=>{const l=document.createElement("link");l.rel="stylesheet";l.href=u;l.onload=l.onerror=()=>r();document.head.appendChild(l)}));
 const ftLoad=n=>FT[n]?cssP(SB+"fonts/"+FT[n][1]+"/font.css"):Promise.resolve(),ftF=n=>FT[n]?`'${FT[n][0]}',var(--gmf)`:"";
 cssP(FB);
-const ST0={ch:D.ch,at:D.at,when:D.when,wx:D.wx,bg:D.bg||"",fx:D.fx||"",ft:D.ft||"",tc:D.tc!==undefined?[].concat(D.tc).map(tcOf).filter(Boolean):PP.map(p=>tcOf(p.n)).filter(Boolean).slice(0,2)};
+const ST0={ch:D.ch,at:D.at,when:D.when,wx:D.wx,bg:D.bg||"",fx:D.fx||"",ft:D.ft||"",tc:D.tc!==undefined?[].concat(D.tc).map(tcOf).filter(Boolean):PP.map(p=>tcOf(p.n)).filter(Boolean).slice(0,2),tv:D.tv||{}};
 let C={},bid="",bl=0,SPK="",FX={rn:0,lt:0,em:0,w:0,I:0},fxOn=0;
 function look(){const w=wxOf(C.wx),I=IN.includes(bid),N=NO.includes(bid),F=C.fx==="火事",t=N?["","","normal",""]:F?["brightness(.82) saturate(1.15) sepia(.3)","linear-gradient(rgba(120,30,0,.16),rgba(60,10,0,.4))","multiply","sepia(.35) saturate(1.3) brightness(.95)"]:tiOf(C.when)===3&&I?NI:BF[tiOf(C.when)];return {w,I,N,t,F,bf:j(t[0],N||F?"":(I?WI:WO)[w]),pf:j(N?"":t[3],!N&&!F&&!I&&w&&"saturate(.8) brightness(.94)")}}
 function paint(){TX.style.fontFamily=ftF(C.ft);if(C.ft)ftLoad(C.ft);
@@ -191,8 +193,10 @@ FX=DK?{rn:0,lt:0,em:0,w:0,I:0}:{rn:!L.I&&L.w>1&&bid!=="moerushima"?1:0,lt:L.w>2&
 if((FX.rn||FX.lt||FX.em)&&!fxOn){fxOn=1;fxSize();if(RM)fxDraw(1800);else requestAnimationFrame(fxLoop)}
 if(!(FX.rn||FX.lt||FX.em)){fxOn=0;CX.clearRect(0,0,CV.width,CV.height)}}
 let tcK="";
-function tcPaint(){const L=look(),n=C.tc.slice(-2),key=n.join("|");
-if(key!==tcK){tcK=key;TC.innerHTML=n.map(k=>`<img alt="${k}" data-n="${k}" src="${SB}tachie/${TCF[k]}.webp">`).join("");TC.querySelectorAll("img").forEach(e=>e.onerror=()=>e.remove())}
+function tcFile(k){const v=C.tv&&C.tv[k],w=C.when||"";if(v==="喪服"&&TCM[k])return TCM[k];if(v==="通常")return TCF[k];if(v&&TCV[k]&&TCV[k][v])return TCV[k][v];
+if(/九月三日/.test(w)&&TCM[k])return TCM[k];if(k==="天塚千葉夜"&&(bid==="amatsuka"||/天塚の家/.test(C.at||"")))return TCV[k][/^(十月|十一月|十二月|翌)/.test(w)?"私服2":"私服"];return TCF[k]}
+function tcPaint(){const L=look(),n=C.tc.slice(-2),f=n.map(tcFile),key=n.map((k,i)=>k+"="+f[i]).join("|");
+if(key!==tcK){tcK=key;TC.innerHTML=n.map((k,i)=>`<img alt="${k}" data-n="${k}" src="${SB}vece987e00e/${f[i]}.webp">`).join("");TC.querySelectorAll("img").forEach(e=>e.onerror=()=>e.remove())}
 TC.querySelectorAll("img").forEach(e=>{const k=e.dataset.n;e.style.left=(n.length>1?[30,70][n.indexOf(k)]:50)+"%";e.style.filter=j(L.pf,SPK&&SPK!==k&&"brightness(.68)")})}
 let YK=0,RO=90,OV="",cs=null,lastBox="";try{const v=JSON.parse(localStorage.getItem("mzyk")||"{}");YK=v.y?1:0;RO=v.r===-90?-90:90}catch(x){}
 const saveYK=()=>{try{localStorage.setItem("mzyk",JSON.stringify({y:YK,r:RO}))}catch(x){}};
@@ -210,7 +214,7 @@ if(FX.rn){const sl=w>2?-.42:-.15,ln=w>2?16:11,sp=w>2?.95:.45;CX.strokeStyle=`rgb
 if(FX.em)EB.forEach(e=>{const lf=((n/1e3)*(.12+e[2]*.18)+e[3])%1,xx=e[0]*W2+Math.sin(n/700+e[3]*9)*14,yy=H2*(1.02-lf*(.75+e[1]*.3)),a=(1-lf)*(.55+.45*Math.sin(n/90+e[3]*20));CX.fillStyle=`rgba(255,${150+e[1]*60|0},70,${Math.max(0,a).toFixed(2)})`;CX.beginPath();CX.arc(xx,yy,.8+e[2]*1.6,0,7);CX.fill()});
 if(FX.lt&&!RM){const u=(n/1e3)%9.5;if(u<.09||u>.21&&u<.28){CX.fillStyle=`rgba(235,240,255,${FX.I?.12:.24})`;CX.fillRect(0,0,W2,H2)}}}
 function fxLoop(n){if(!fxOn||!CV.isConnected)return;fxDraw(n);requestAnimationFrame(fxLoop)}
-function scene(s){const ch=s.at!==undefined&&s.at!==C.at;C=Object.assign({},C,s);if(s.tc!==undefined)C.tc=[].concat(s.tc).map(tcOf).filter(Boolean);else if(ch||s.bg==="暗転")C.tc=[];if(s.at!==undefined&&s.bg===undefined)C.bg="";if(ch&&s.fx===undefined)C.fx="";if(ch&&s.ft===undefined)C.ft="";paint()}
+function scene(s){const ch=s.at!==undefined&&s.at!==C.at;C=Object.assign({},C,s);if(s.tc!==undefined)C.tc=[].concat(s.tc).map(tcOf).filter(Boolean);else if(ch||s.bg==="暗転")C.tc=[];if(s.at!==undefined&&s.bg===undefined)C.bg="";if(ch&&s.fx===undefined)C.fx="";if(ch&&s.ft===undefined)C.ft="";if(ch&&s.tv===undefined)C.tv={};paint()}
 const LOG=[];let si=-1,pq=[],pi=0,typing=false,full="",shown=0,tm=0,at_=0,AU=false,ended=false;
 const sp=t=>{const a=[];let b="";for(let i=0;i<t.length;i++){b+=t[i];if("。！？!?".includes(t[i])){while(i+1<t.length&&"」』）)".includes(t[i+1]))b+=t[++i];a.push(b);b=""}}if(b)a.push(b);return a};
 function pages(text){const old=TX.textContent,fits=t=>{TX.textContent=t;return TX.scrollHeight<=TX.clientHeight+2};const out=[];let cur="";
